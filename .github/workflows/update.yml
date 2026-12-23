@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: تشغيل السكربت
-        run: python3 scripts/fetch.py
+        run: python3 .github/workflows/scripts/fetch.py
 
       - name: حفظ التغييرات
         run: |
