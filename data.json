@@ -1,14 +1,35 @@
 {
   "last_update": "2026-12-23",
   "korea": [
-    { "name": "Tesla Model Y", "price": "56.41 مليون وون" },
-    { "name": "Hyundai Ioniq 5", "price": "57.41 مليون وون" },
-    { "name": "Kia EV6", "price": "58.41 مليون وون" },
-    { "name": "BYD Dolphin", "price": "24.83 مليون وون" }
+    {
+      "name": "Tesla Model Y",
+      "price": "56.41 مليون وون"
+    },
+    {
+      "name": "Hyundai Ioniq 5",
+      "price": "57.41 مليون وون"
+    },
+    {
+      "name": "Kia EV6",
+      "price": "58.41 مليون وون"
+    },
+    {
+      "name": "BYD Dolphin",
+      "price": "24.83 مليون وون"
+    }
   ],
   "china": [
-    { "category": "سيارات الركاب", "price": "15.29 مليون يوان" },
-    { "category": "سيارات SUV", "price": "16.34 مليون يوان" },
-    { "category": "سيارات السيدان", "price": "12.44 مليون يوان" }
+    {
+      "category": "سيارات الركاب",
+      "price": "15.29 مليون يوان"
+    },
+    {
+      "category": "سيارات SUV",
+      "price": "16.34 مليون يوان"
+    },
+    {
+      "category": "سيارات السيدان",
+      "price": "12.44 مليون يوان"
+    }
   ]
 }
