@@ -8,34 +8,55 @@
     body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
     h1 { text-align: center; color: #222; }
     .container { max-width: 900px; margin: 0 auto; }
-    table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    table { width: 100%; border-collapse: collapse; background: white; margin-top: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
     th { background: #1e3a8a; color: white; }
     tr:hover { background: #f1f5f9; }
     .country { font-weight: bold; color: #1e3a8a; margin-top: 30px; }
+    .update { text-align: center; color: #555; font-size: 14px; }
+    .loading { text-align: center; color: #888; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>أسعار السيارات - كوريا والصين</h1>
-    <p style="text-align:center;">بيانات تجريبية - سيتم تحديثها لاحقاً</p>
+    <p class="update" id="lastUpdate">جاري التحميل...</p>
 
     <h2 class="country">🇰🇷 كوريا</h2>
-    <table>
+    <table id="koreaTable">
       <tr><th>السيارة</th><th>السعر</th></tr>
-      <tr><td>Tesla Model Y</td><td>56.41 مليون وون</td></tr>
-      <tr><td>Hyundai Ioniq 5</td><td>57.41 مليون وون</td></tr>
-      <tr><td>Kia EV6</td><td>58.41 مليون وون</td></tr>
-      <tr><td>BYD Dolphin</td><td>24.83 مليون وون</td></tr>
     </table>
 
     <h2 class="country">🇨🇳 الصين</h2>
-    <table>
+    <table id="chinaTable">
       <tr><th>الفئة</th><th>متوسط السعر</th></tr>
-      <tr><td>سيارات الركاب</td><td>15.29 مليون يوان</td></tr>
-      <tr><td>سيارات SUV</td><td>16.34 مليون يوان</td></tr>
-      <tr><td>سيارات السيدان</td><td>12.44 مليون يوان</td></tr>
     </table>
   </div>
+
+  <script>
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('lastUpdate').textContent = 'آخر تحديث: ' + data.last_update;
+
+        const koreaTable = document.getElementById('koreaTable');
+        data.korea.forEach(car => {
+          const row = koreaTable.insertRow();
+          row.insertCell(0).textContent = car.name;
+          row.insertCell(1).textContent = car.price;
+        });
+
+        const chinaTable = document.getElementById('chinaTable');
+        data.china.forEach(item => {
+          const row = chinaTable.insertRow();
+          row.insertCell(0).textContent = item.category;
+          row.insertCell(1).textContent = item.price;
+        });
+      })
+      .catch(error => {
+        document.getElementById('lastUpdate').textContent = 'خطأ في تحميل البيانات';
+        console.error(error);
+      });
+  </script>
 </body>
 </html>
