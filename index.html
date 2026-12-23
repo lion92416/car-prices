@@ -14,7 +14,6 @@
     tr:hover { background: #f1f5f9; }
     .country { font-weight: bold; color: #1e3a8a; margin-top: 30px; }
     .update { text-align: center; color: #555; font-size: 14px; }
-    .loading { text-align: center; color: #888; }
   </style>
 </head>
 <body>
@@ -24,12 +23,12 @@
 
     <h2 class="country">🇰🇷 كوريا</h2>
     <table id="koreaTable">
-      <tr><th>السيارة</th><th>السعر</th></tr>
+      <tr><th>السيارة</th><th>السعر المحلي</th><th>بالدولار</th></tr>
     </table>
 
     <h2 class="country">🇨🇳 الصين</h2>
     <table id="chinaTable">
-      <tr><th>الفئة</th><th>متوسط السعر</th></tr>
+      <tr><th>الفئة</th><th>متوسط السعر المحلي</th><th>بالدولار</th></tr>
     </table>
   </div>
 
@@ -44,6 +43,7 @@
           const row = koreaTable.insertRow();
           row.insertCell(0).textContent = car.name;
           row.insertCell(1).textContent = car.price;
+          row.insertCell(2).textContent = car.usd;
         });
 
         const chinaTable = document.getElementById('chinaTable');
@@ -51,6 +51,7 @@
           const row = chinaTable.insertRow();
           row.insertCell(0).textContent = item.category;
           row.insertCell(1).textContent = item.price;
+          row.insertCell(2).textContent = item.usd;
         });
       })
       .catch(error => {
